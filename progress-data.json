@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-12-26",
+  "update_cadence": "Every 3 days",
+  "summary": {
+    "active_tracks": 4,
+    "verified_highlights": "AFPM 3D solver (21/21 self-consistency, DSSR ripple resolved, C0+H1 ΔB -33%, 3D losses & demag) + EMP cogging (-86.7% / -93.7%)",
+    "primary_focus": "3D nonlinear AFPM electromagnetic solver verification, IEMDC manuscript consolidation, EMP fine-mesh verification, and UG AI 3D anchor unblock"
+  },
+  "tracks": [
+    {
+      "id": "afpm-em-solver",
+      "name": "AFPM 三维非线性电磁求解器 (EM18.16 & afpm3d ANTI)",
+      "repo": "AFPM-EM-Solver",
+      "status": "active",
+      "status_label": "核心突破 · 验证推进中",
+      "last_commit": "2026-12-26",
+      "summary": "面向 SSSR / SSDR / DSSR 轴向磁通永磁电机的无训练、无商业 FEA 依赖三维非线性静磁求解器。已完成从 EM18.16 到独立 3D hp-FEM（afpm3d ANTI）的架构升级与多项开放任务验证。",
+      "metrics": [
+        { "label": "N1–N3 自洽恒等式", "value": "21 / 21 通过 (ok)", "tone": "pass" },
+        { "label": "带载转矩 / 磁链 / 净力 (vs BF)", "value": "≤0.19% / ≤0.053% / ≤0.39%", "tone": "pass" },
+        { "label": "A/B/C 9点静态对照", "value": "A/B 全达标 · C 转矩达标", "tone": "pass" },
+        { "label": "EM18 DSSR 齿槽脉动溯源", "value": "32.89 → 21.24 mNm (standard)", "tone": "pass" },
+        { "label": "齿靴 ΔB 恢复 (C0+H1)", "value": "12.40% → 8.33% (−33%)", "tone": "warn" },
+        { "label": "三维损耗与退磁套件", "value": "铁耗 11.8W · 2×2 PM涡流降 3.7×", "tone": "pass" }
+      ],
+      "blockers": [
+        "商业软件（JMAG）非线性带载独立盲测尚待批准排期",
+        "齿靴 ΔB 逐点验收口径（分区均方根 vs 逐点 2%）待最终确认"
+      ],
+      "next_steps": [
+        "补齐 N2/N3 fine 档收敛核对，重判 N2 线电压增量 2.7%",
+        "推进 AFPM3D Studio 交互式工作台拓扑直选整合"
+      ]
+    },
+    {
+      "id": "iemdc-conference",
+      "name": "IEMDC 会议论文 · 径向端部效应与 2D ULM 验证",
+      "repo": "iemdc-conference",
+      "status": "active",
+      "status_label": "云端归档完成 · 稿件复核",
+      "last_commit": "2026-12-26",
+      "summary": "围绕轴向磁通电机径向端部效应的 2D ULM 展开建模、AE_22p5 试验、JMAG 网格基线及 IEMDC 会议摘要稿（digest_draft_20261115）与设计图谱。",
+      "metrics": [
+        { "label": "研究源码与证据迁移", "value": "已完成 (含清单校验)", "tone": "pass" },
+        { "label": "ULM 复现与 AE_22p5 试验", "value": "紧致参考数据已归档", "tone": "pass" },
+        { "label": "云端运行复现", "value": "待云端环境实测验证", "tone": "warn" }
+      ],
+      "blockers": [
+        "云端检出分支尚未完成端到端运行时复现验证"
+      ],
+      "next_steps": [
+        "核对 digest_draft_20261115 图表与最终投稿版本一致性",
+        "在云端复跑 ULM 复现脚本与设计图谱生成"
+      ]
+    },
+    {
+      "id": "emp-motor",
+      "name": "EMP 双转子电机 · 磁钢移位与齿槽转矩优化",
+      "repo": "emp-motor",
+      "status": "active",
+      "status_label": "优化显著 · 细网格待续",
+      "last_commit": "2026-12-26",
+      "summary": "针对 18 槽 12 极双转子 AFPM 空载手转阻力问题，采用整周 2D ULM-72 + Ridge 代理模型与三维标定，比较 5 类装配自由度磁钢移位方案（主工况：3 mm 气隙，1000 rpm，97% 带载转矩保持门槛）。",
+      "metrics": [
+        { "label": "D2-margin (单盘统一位移)", "value": "齿槽 −86.70% · 转矩保持 97.63%", "tone": "pass" },
+        { "label": "R-reserve (分段独立移位)", "value": "齿槽 −93.71% · 转矩保持 97.11%", "tone": "pass" },
+        { "label": "细网格空间验收队列", "value": "2 / 6 已通过 (D2/R-reserve 空载)", "tone": "warn" }
+      ],
+      "blockers": [
+        "D2 细步长 (0.125°) 试算中断；R-reserve 细网格带载保持率尚无结论",
+        "实机气隙与手转阻力分量尚待样机实测"
+      ],
+      "next_steps": [
+        "补完 R-reserve 与原机细网格带载对比",
+        "核对云端预测脚本 (scripts/predict.py) 与归档预测一致性"
+      ]
+    },
+    {
+      "id": "ug-ai-application",
+      "name": "UG AI Application · SSDR/DSSR 多保真智能设计",
+      "repo": "ug-ai-application",
+      "status": "blocked",
+      "status_label": "源码就绪 · 3D 锚点阻塞",
+      "last_commit": "2026-12-26",
+      "summary": "面向客户需求到多组推荐设计的自动化流程：涵盖 2D ULM 规划、参数化几何生成、3,060 台 M1 候选母机池、非扇形磁钢可行域复核与 R04 代理训练框架。",
+      "metrics": [
+        { "label": "M1 候选母机池", "value": "3,060 台已建池并迁移", "tone": "pass" },
+        { "label": "标准参数基线 v1.0.0", "value": "SHA-256 哈希校验恢复", "tone": "pass" },
+        { "label": "R04c 合格 3D 锚点数", "value": "0 / 16 (M1-13 内存阻塞)", "tone": "fail" }
+      ],
+      "blockers": [
+        "R04c 原生商业求解器锚点尚未达标 (0/16)，M1-13 因内存不足处于 HOLD 状态",
+        "正式多保真代理训练尚未完成"
+      ],
+      "next_steps": [
+        "评估直接接入自研 afpm3d ANTI 求解器替代部分 3D 锚点计算",
+        "完成 M1-09 / M1-10 / M1-21 复核并解除 M1-13 内存瓶颈"
+      ]
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-26",
+      "items": [
+        "完成 afpm3d ANTI 升级：局部饱和预条件提速 26%、内存降 60–75%、多进程并行扫角提速 3–4×",
+        "完成 A/B/C 三机 9 点静态对照、查明 EM18 DSSR 齿槽脉动误差来源、实现 C0+H1 齿靴 ΔB 恢复 (−33%) 及三维铁耗/永磁体涡流/退磁套件",
+        "完成 iemdc-conference、emp-motor、ug-ai-application 三个私有研究仓库的云端规范迁移与哈希校验",
+        "升级导师协作看板：新增「课题进展」总览视图与每 3 天自动同步机制"
+      ]
+    }
+  ]
+}
